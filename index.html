@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uma surpresa para Bárbara ❤️</title>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    font-family:Arial, Helvetica, sans-serif;
+    color:white;
+    text-align:center;
+    overflow:hidden;
+}
+.container{
+    max-width:600px;
+    padding:30px;
+}
+img{
+    width:220px;
+    height:220px;
+    object-fit:cover;
+    border-radius:50%;
+    border:5px solid white;
+    box-shadow:0 0 25px rgba(0,0,0,.25);
+    margin-bottom:25px;
+}
+h1{
+    font-size:2rem;
+    margin-bottom:20px;
+}
+.message{
+    font-size:1.1rem;
+    line-height:1.8;
+    margin-bottom:30px;
+}
+#countdown{
+    font-size:2rem;
+    font-weight:bold;
+    margin:25px 0;
+}
+button{
+    display:none;
+    border:none;
+    background:white;
+    color:#ff4f81;
+    padding:16px 32px;
+    border-radius:40px;
+    font-size:1.1rem;
+    cursor:pointer;
+    transition:.3s;
+}
+button:hover{
+    transform:scale(1.05);
+}
+.heart{
+    position:absolute;
+    color:rgba(255,255,255,.3);
+    animation:float 10s linear infinite;
+}
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+    }
+    to{
+        transform:translateY(-100px);
+    }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<img src="foto.jpg" alt="Guilherme e Bárbara">
+<h1>Para Bárbara ❤️</h1>
+<div class="message">
+Nem toda história merece ser contada.<br>
+Mas a nossa merece ser lembrada.<br><br>
+
+Desde 30 de março de 2024, colecionamos momentos,
+risadas, desafios, conquistas e memórias que eu jamais
+quero esquecer.
+
+Por isso preparei algo especial.
+
+Quando o contador chegar ao fim,
+uma pequena parte da nossa história estará esperando por você.
+
+Com amor,
+Guilherme ❤️
+
+</div>
+<div id="countdown"></div>
+<button id="surpresaBtn">
+Abrir Nossa História ✨
+</button>
+</div>
+<script>
+// CORAÇÕES ANIMADOS
+for(let i = 0; i < 25; i++){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+    heart.style.animationDuration = (6 + Math.random() * 8) + "s";
+    document.body.appendChild(heart);
+}
+// DATA DE LIBERAÇÃO
+const destino = new Date("June 12, 2026 08:00:00").getTime();
+const intervalo = setInterval(() => {
+    const agora = new Date().getTime();
+    const distancia = destino - agora;
+    if(distancia <= 0){
+        clearInterval(intervalo);
+        document.getElementById("countdown").innerHTML =
+        "Chegou o momento ❤️";
+        const btn = document.getElementById("surpresaBtn");
+        btn.style.display = "inline-block";
+        btn.onclick = () => {
+            window.location.href =
+            "https://lovepanda.com.br/presente/guilherme-barbara-fa4aa913";
+        };
+        return;
+    }
+    const dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
+    const horas = Math.floor(
+        (distancia % (1000 * 60 * 60 * 24))
+        / (1000 * 60 * 60)
+    );
+    const minutos = Math.floor(
+        (distancia % (1000 * 60 * 60))
+        / (1000 * 60)
+    );
+    const segundos = Math.floor(
+        (distancia % (1000 * 60))
+        / 1000
+    );
+    document.getElementById("countdown").innerHTML =
+    `${dias}d ${horas}h ${minutos}m ${segundos}s`;
+},1000);
+</script>
+</body>
+</h
